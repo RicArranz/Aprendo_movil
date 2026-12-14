@@ -729,6 +729,9 @@
       ]
     });
     M.push({ id: 5, icon: 'clipboard', title: 'Copiar y pegar', desc: 'Elegir texto, copiar, cortar y pegar; copiar fotos y usarlas en otras apps.', steps: m5 });
+    /* módulos 6-8 (Play Store, Gmail y Chrome): solo en Android, ver gapps-lessons.js */
+    if (A && AM.googleLessons) M.push.apply(M, AM.googleLessons());
+    if (!A && AM.appleLessons) M.push.apply(M, AM.appleLessons());   /* iPhone: App Store, Correo y Safari (apple-lessons.js) */
     return M;
   };
 })();

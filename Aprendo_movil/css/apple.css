@@ -1,0 +1,108 @@
+/* Apps de iPhone: App Store, Correo (bandeja) y Safari. Modo claro, como en el iPhone real.
+   Todo el contenido que aparece es inventado. Solo se usa cuando el móvil es iPhone. */
+.ia { position: relative; background: #fff; color: #000; font-size: 16px; line-height: 1.3; }
+.ia [hidden] { display: none !important; }
+.ia small { display: block; color: #8e8e93; font-size: 13px; }
+.ia b { font-weight: 600; }
+.ia p { margin: 0; }
+
+/* cabeceras y barras */
+.ia-head { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px 6px; }
+.ia-big { font-size: 30px; font-weight: 700; }
+.ia-av { width: 34px; height: 34px; border-radius: 50%; background: #d1d1d6; color: #3c3c43; display: inline-flex; align-items: center; justify-content: center; font-weight: 600; cursor: pointer; }
+.ia-av.big { width: 56px; height: 56px; font-size: 24px; background: #0a84ff; color: #fff; }
+.ia-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 14px; min-height: 44px; background: #f9f9f9; border-bottom: 1px solid #d1d1d6; }
+.ia-bar > b { flex: 1; text-align: center; font-size: 17px; }
+.ia-sticky { position: sticky; top: 0; z-index: 3; }
+.ia-link { color: #0a84ff; font-size: 16px; display: inline-flex; align-items: center; gap: 2px; cursor: pointer; white-space: nowrap; }
+.ia-link.red { color: #ff3b30; }
+.ia-dim { color: #8e8e93; }
+.ia-search { padding: 8px 12px; }
+.ia-h { padding: 16px 16px 6px; font-size: 20px; font-weight: 700; }
+.ia-note { padding: 20px 16px; color: #8e8e93; }
+.ia-acts { padding: 10px 16px; }
+
+/* barras de abajo (pestañas, herramientas) */
+.ia-tbar { position: sticky; bottom: 0; z-index: 3; margin-top: auto; display: flex; justify-content: space-around; align-items: center; gap: 6px; padding: 6px 10px 8px; background: #f9f9f9; border-top: 1px solid #d1d1d6; }
+.ia-tb { display: flex; flex-direction: column; align-items: center; gap: 1px; color: #0a84ff; font-size: 11px; cursor: pointer; min-width: 56px; }
+.ia-tb3 .ia-tb { color: #8e8e93; }
+.ia-tb3 .ia-tb.on { color: #0a84ff; }
+
+/* App Store */
+.ia-feat { margin: 10px 16px; padding: 16px; border-radius: 16px; background: linear-gradient(135deg, #e8f1ff, #d6e8ff); cursor: pointer; }
+.ia-feat b { display: block; font-size: 22px; }
+.ia-feat span { color: #3c3c43; }
+.ia-row { display: flex; align-items: center; gap: 12px; padding: 10px 16px; border-bottom: 1px solid #e5e5ea; cursor: pointer; }
+.ia-grow { flex: 1; min-width: 0; }
+.ia-ic { width: 52px; height: 52px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 28px; flex: none; }
+.ia-ic.big { width: 96px; height: 96px; border-radius: 22px; font-size: 52px; }
+.ia-ico2 { width: 30px; text-align: center; font-size: 20px; }
+.ia-btn { display: inline-block; background: #0a84ff; color: #fff; border-radius: 16px; padding: 6px 18px; font-weight: 600; cursor: pointer; }
+.ia-hero { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 18px 16px 8px; text-align: center; }
+.ia-hero b { font-size: 22px; }
+.ia-get { margin-top: 10px; }
+.ia-desc { padding: 6px 16px; color: #3c3c43; }
+.ia-meta { padding: 0 16px 10px; }
+.ia-prof { display: flex; align-items: center; gap: 14px; padding: 16px; }
+
+/* Correo */
+.ia-mrow { display: flex; align-items: flex-start; gap: 6px; padding: 10px 14px 10px 6px; border-bottom: 1px solid #e5e5ea; cursor: pointer; }
+.ia-dot { width: 10px; height: 10px; border-radius: 50%; margin-top: 7px; flex: none; background: transparent; }
+.ia-mrow.unread .ia-dot { background: #0a84ff; }
+.ia-r1 { display: flex; justify-content: space-between; gap: 8px; }
+.ia-subj { font-weight: 500; }
+.ia-snip { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ia-mhead { padding: 12px 16px; border-bottom: 1px solid #e5e5ea; }
+.ia-mhead h4 { margin: 6px 0 0; font-size: 18px; }
+.ia-mbody { padding: 12px 16px; font-size: 17px; }
+.ia-mbody p { margin: 0 0 10px; }
+.ia-flag { color: #8e8e93; cursor: pointer; display: inline-flex; }
+.ia-flag.on { color: #ff9500; }
+.ia-crow { display: flex; align-items: center; gap: 8px; padding: 0 14px; border-bottom: 1px solid #e5e5ea; }
+.ia-crow > span { width: 62px; color: #8e8e93; flex: none; }
+.ia-crow .field, .ia-cbody .field { border: 0; background: transparent; box-shadow: none; }
+.ia-cbody { padding: 0 14px; }
+.ia-cbody .field { min-height: 260px; align-items: flex-start; }
+.ia-mtb .ia-tb { min-width: 64px; color: #0a84ff; }
+.ia-mtb .ia-tb span { color: #0a84ff; }
+
+/* Safari */
+.ia-url { margin: 8px auto; padding: 6px 12px; background: #e9e9eb; border-radius: 10px; font-size: 14px; text-align: center; width: 86%; color: #3c3c43; }
+.ia-page { padding: 12px 16px; }
+.ia-page h3 { margin: 0 0 8px; font-size: 22px; }
+.ia-page p { font-size: 17px; }
+.ia-tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; padding: 8px 14px; }
+.ia-tile { text-align: center; font-size: 12px; color: #3c3c43; cursor: pointer; }
+.ia-tile i { display: flex; width: 52px; height: 52px; border-radius: 14px; background: #f2f2f7; align-items: center; justify-content: center; font-size: 24px; margin: 0 auto 4px; font-style: normal; }
+.ia-tools { display: flex; justify-content: space-around; align-items: center; width: 100%; color: #0a84ff; }
+.ia-tool { position: relative; padding: 6px; cursor: pointer; display: inline-flex; }
+.ia-tool.dis { color: #c7c7cc; cursor: default; }
+.ia-cnt { position: absolute; top: 0; right: -2px; font-size: 10px; font-style: normal; background: #0a84ff; color: #fff; border-radius: 6px; padding: 0 4px; font-weight: 600; }
+.ia-sbar .field { flex: 1; }
+.ia-sbar { flex-wrap: wrap; }
+.ia-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 12px; }
+.ia-card { position: relative; border: 1px solid #d1d1d6; border-radius: 14px; overflow: hidden; cursor: pointer; background: #fff; }
+.ia-thumb { height: 110px; display: flex; align-items: center; justify-content: center; font-size: 40px; }
+.ia-ct { padding: 8px 10px; font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ia-x { position: absolute; top: 6px; right: 6px; background: rgba(0, 0, 0, .55); color: #fff; border-radius: 50%; width: 26px; height: 26px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+
+/* hojas y diálogos (encima de la pantalla) */
+.ia-scrim { position: absolute; inset: 0; background: rgba(0, 0, 0, .35); z-index: 5; }
+.ia-sheet { position: absolute; left: 0; right: 0; bottom: 0; z-index: 6; background: #f2f2f7; border-radius: 16px 16px 0 0; padding: 10px 10px 16px; }
+.ia-sheet.tall { top: 48px; overflow: auto; }
+.ia-srow { display: flex; align-items: center; gap: 10px; padding: 12px 14px; background: #fff; border-radius: 12px; margin-bottom: 8px; cursor: pointer; }
+.ia-srow.cancel { justify-content: center; color: #0a84ff; font-weight: 600; }
+.ia-srow.on { color: #0a84ff; }
+.ia-srow span { font-size: 18px; }
+.ia-clr { text-align: center; padding: 12px; }
+.ia-seg { display: flex; background: #e9e9eb; border-radius: 9px; padding: 2px; margin-bottom: 10px; }
+.ia-seg > span { flex: 1; text-align: center; padding: 6px; border-radius: 7px; cursor: pointer; font-weight: 600; font-size: 14px; }
+.ia-seg > span.on { background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .15); }
+.ia-dlg { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 80%; z-index: 6; background: #fff; border-radius: 14px; padding: 14px; text-align: center; overflow: hidden; }
+.ia-dlg p { color: #3c3c43; font-size: 14px; margin: 6px 0 10px; }
+.ia-opts { border-top: 1px solid #d1d1d6; margin-top: 8px; text-align: left; }
+.ia-opt { padding: 10px 4px; border-bottom: 1px solid #e5e5ea; cursor: pointer; }
+.ia-opt.on { color: #0a84ff; font-weight: 600; }
+.ia-dbtns { display: flex; border-top: 1px solid #d1d1d6; margin: 12px -14px -14px; }
+.ia-dbtns > span { flex: 1; padding: 12px; color: #0a84ff; cursor: pointer; }
+.ia-dbtns > span.red { color: #ff3b30; font-weight: 600; }

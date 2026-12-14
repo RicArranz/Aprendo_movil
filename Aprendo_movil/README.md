@@ -13,6 +13,11 @@ Lo primero que pregunta es **¿qué móvil tienes? (iPhone 🍎 / Android)** y, 
 | 3 · Panel de arriba / Centro de control | abrirlo con el gesto, encontrar iconos, Wi-Fi, linterna, Bluetooth, modo avión, brillo, **editar los iconos** (Android: lápiz ✎, añadir captura de pantalla, datos móviles y NFC, colocarlos y quitar el NFC; iPhone: se edita dentro del propio centro de control con +, − y arrastrar), cerrarlo, reto final aleatorio |
 | 4 · Moverte y organizar apps | Atrás, Inicio, apps abiertas (ver, cambiar, cerrar una y todas), gestos (Android sin botones / iPhone), mover apps, crear carpetas, ponerles nombre, meter otra app, desinstalar o eliminar, reto |
 | 5 · Copiar y pegar | mantener pulsado para elegir texto, tiradores, copiar, pegar en otra app, cortar, copiar una foto y pegarla en un mensaje, reto con una web |
+| 6 · Tienda de apps | **Android:** Play Store: buscar una app por su nombre, instalarla, quitarla (Tú › Gestionar), actualizar una app y todas, comprobar la seguridad del móvil (Play Protect). **iPhone:** App Store: buscar, ver la ficha, obtener la app, ver las actualizaciones y actualizarlas todas |
+| 7 · Correo | **Android:** Gmail: buscar un correo, abrirlo y ponerle estrella, responder y enviar, escribir uno nuevo, vaciar la papelera. **iPhone:** Correo: buscar, abrir, marcar con bandera, responder y enviar, escribir uno nuevo, vaciar la papelera |
+| 8 · Navegador | **Android:** Chrome: buscar en internet, abrir, cambiar y cerrar pestañas, guardar una página favorita, borrar lo de la última hora, ver las descargas. **iPhone:** Safari: buscar, pestañas (abrir, cambiar, cerrar), guardar un favorito, borrar lo de la última hora |
+
+Cada móvil tiene sus propias apps de los módulos 6 a 8 (en iPhone no hay Play Store ni Chrome). Todos los nombres, correos, apps y páginas que aparecen son **inventados**. Las apps de Google (Play Store, Gmail, Chrome) y las de Apple (App Store, Correo, Safari) copian su aspecto real, pero sin iconos oficiales de Apple: los del iPhone son dibujos sencillos.
 
 Cada ejercicio de escribir va en dos tiempos: **primero "Mira"** (un dedo va pulsando las teclas solo) y **luego "Ahora tú"** (con un círculo naranja sobre la tecla que toca; el botón 💡 Pista lo activa/repite). Al acabar cada ejercicio sale una felicitación.
 
@@ -56,6 +61,8 @@ Limitaciones conocidas: emojis y dictado no están (los acentos sí, con pulsaci
 index.html          cabecera + carga de scripts
 css/app.css         web (menús, panel de instrucciones, felicitación)
 css/phone.css       móvil simulado, teclados, paneles
+css/google.css      Play Store, Gmail y Chrome en modo oscuro (solo Android)
+css/apple.css       App Store, Correo y Safari en modo claro (solo iPhone)
 icons/             favicon (móvil con un dedo a punto de tocar), icono de la app y manifest.webmanifest (se puede «Añadir a la pantalla de inicio»)
 js/store.js         progreso (localStorage)
 js/phone.js         móvil: pantallas (navegador, chat, formulario, lupa, ajustes, notas, correo, inicio), gestos, panel, estado
@@ -63,7 +70,11 @@ js/keyboard.js      Gboard y teclado de Apple + planificador "qué tecla toca" +
 js/apps.js          apps abiertas, inicio editable (mover, carpetas, desinstalar), recientes, botones y gestos
 js/clip.js          selección de texto, copiar/cortar/pegar, imágenes
 js/edit.js          editor de iconos del panel (Android) y Ajustes › Centro de control (iPhone)
-js/lessons.js       los ejercicios (buildLessons(os, iosHome))
+js/lessons.js       los ejercicios (buildLessons(os, iosHome)); añade los módulos 6-8 de cada móvil
+js/gapps.js         Play Store, Gmail y Chrome (solo Android): pantallas, datos inventados y acciones
+js/gapps-lessons.js ejercicios de los módulos 6-8 en Android (Play Store, Gmail, Chrome)
+js/apple.js         App Store, Correo y Safari de iPhone: pantallas, datos inventados y acciones
+js/apple-lessons.js ejercicios de los módulos 6-8 en iPhone (App Store, Correo, Safari)
 js/app.js           pantallas de la web y motor de ejercicios (tareas, pistas, felicitaciones)
 test/               pruebas con Playwright (ver abajo)
 ```
@@ -88,4 +99,4 @@ Eventos del móvil: `focus`, `kbd{open}`, `input`, `key`, `send`, `toggle{name,o
 CHROME_PATH=/root/.cache/ms-playwright/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell node test/jugar.js [carpeta_capturas]
 ```
 
-`jugar.js` juega **todos los ejercicios con ratón de verdad** (Android, iPhone sin botón, iPhone con botón; `W=390 H=844` para tamaño móvil) y falla si alguno se atasca o hay errores de consola. `capturas.js <carpeta>` saca el móvil en varios estados para revisarlo a ojo; `movil.js <carpeta>` captura el tamaño de móvil. Necesitan Playwright (`/root/rp/node_modules`); `AM.slow = 0.05` acelera las demostraciones en los tests.
+`jugar.js` juega **todos los ejercicios con ratón de verdad** (Android, iPhone sin botón, iPhone con botón; `W=390 H=844` para tamaño móvil) y falla si alguno se atasca o hay errores de consola. Variables útiles: `ONLY=android` (solo un tipo de móvil: `android`, `ios-con-boton`, `ios-sin-boton`) y `MODS=6,7,8` (solo esos módulos). `capturas.js <carpeta>` saca el móvil en varios estados para revisarlo a ojo; `movil.js <carpeta>` captura el tamaño de móvil. Necesitan Playwright (`/root/rp/node_modules`); `AM.slow = 0.05` acelera las demostraciones en los tests.

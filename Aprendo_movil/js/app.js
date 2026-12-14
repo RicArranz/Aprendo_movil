@@ -122,7 +122,7 @@
     L.forEach(function (m, mi) {
       var n = m.steps.length, d = m.steps.filter(function (s, si) { return S.isDone(os, mi + 1, si); }).length;
       var first = 0; for (var i = 0; i < n; i++) { if (!S.isDone(os, mi + 1, i)) { first = i; break; } }
-      h += '<div class="card"><div class="ico">' + modIcon(m.icon) + '</div><h3>Módulo ' + (mi + 1) + ' · ' + m.title + '</h3><p>' + m.desc + '</p>' +
+      h += '<div class="card"><div class="ico">' + (m.img ? '<img src="icons/iconos/' + m.img + '.png" width="30" height="30" alt="">' : modIcon(m.icon)) + '</div><h3>Módulo ' + (mi + 1) + ' · ' + m.title + '</h3><p>' + m.desc + '</p>' +
         '<div><div class="bar"><i style="width:' + Math.round(d / n * 100) + '%"></i></div><div class="acts"><a class="btn" href="#/m/' + (mi + 1) + '/' + (d === n ? 0 : first) + '">' + (d === 0 ? 'Empezar' : d === n ? 'Repetir' : 'Seguir') + ' ▶</a><small>' + d + ' de ' + n + '</small></div></div>' +
         '<details><summary>Ver todos los ejercicios</summary><ol>' + m.steps.map(function (s, si) { return '<li class="' + (S.isDone(os, mi + 1, si) ? 'done' : '') + '"><a href="#/m/' + (mi + 1) + '/' + si + '">' + s.title + '</a></li>'; }).join('') + '</ol></details></div>';
     });
@@ -226,9 +226,11 @@
         return kb.demo(t.type.target, function () { return !stale(my); });
       }).then(function (ok) {
         if (!ok || stale(my)) { if (!stale(my)) { demoing = false; $('mira').classList.remove('on'); } return; }
+        /* mientras se ve la palabra escrita, el teclado no admite pulsaciones: si no, lo que se escriba se borraría al final */
+        kb.locked = true;
         return AM.wait(1500).then(function () {
-          if (stale(my)) return;
-          phone.setValue(t.type.field, t.type.prefill || ''); kb.reset();
+          if (stale(my)) { kb.locked = false; return; }
+          phone.setValue(t.type.field, t.type.prefill || ''); kb.reset(); kb.locked = false;
           demoing = false; $('mira').classList.remove('on'); say(t.say); updateAssist(); armIdle();
         });
       });

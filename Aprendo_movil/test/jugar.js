@@ -1,5 +1,5 @@
 /* Prueba de humo: juega TODOS los ejercicios con ratón de verdad (Android, iPhone con botón, iPhone sin botón).
-   Uso:  CHROME_PATH=/ruta/chrome node test/jugar.js [carpeta_capturas]    (necesita playwright, p. ej. /root/rp/node_modules)
+   Uso:  CHROME_PATH=/ruta/chrome node test/jugar.js [carpeta_capturas]   (ONLY=android MODS=6,7 para una parte)    (necesita playwright, p. ej. /root/rp/node_modules)
    Con W=390 H=844 prueba el tamaño de un móvil. */
 const path = require('path');
 let pw; try { pw = require('/root/rp/node_modules/playwright'); } catch (e) { pw = require('playwright'); }
@@ -15,6 +15,7 @@ const URL = 'file://' + path.resolve(__dirname, '..', 'index.html');
     { name: 'ios-con-boton', st: { os: 'ios', iosHome: 'button' } }
   ];
   for (const v of variants) {
+    if (process.env.ONLY && v.name !== process.env.ONLY) continue;
     const page = await browser.newPage({ viewport: { width: +(process.env.W || 1366), height: +(process.env.H || 768) } });
     page.on('pageerror', e => errors.push(v.name + ' pageerror: ' + e.message));
     page.on('console', m => { if (m.type() === 'error') errors.push(v.name + ' console: ' + m.text()); });
@@ -47,7 +48,13 @@ const URL = 'file://' + path.resolve(__dirname, '..', 'index.html');
         }
         const c = await page.evaluate(kid => { const e = [...document.querySelectorAll('.p-kbd .k')].find(x => x.dataset.kid === kid); if (!e) return null; const r = e.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; }, k);
         if (!c) throw new Error('tecla no encontrada: ' + k + ' para ' + target);
-        await page.mouse.click(c.x, c.y); await wait(25);
+        /* una letra cuenta cuando el texto del campo cambia; si el clic no entró, el bucle lo vuelve a intentar */
+        const isLetter = /^[a-zñ]$/.test(k);
+        const valNow = () => page.evaluate(() => { const p = AM.current.phone; return p.fid ? (p.getValue(p.fid) || '') : ''; });
+        const before = isLetter ? await valNow() : null;
+        await page.mouse.click(c.x, c.y);
+        if (isLetter) { for (let w = 0; w < 12; w++) { await wait(60); if ((await valNow()).length !== before.length) break; } }
+        else await wait(120);   /* pausa: el teclado se vuelve a dibujar tras cada tecla */
       }
       throw new Error('no consigue escribir ' + target);
     };
@@ -110,7 +117,8 @@ const URL = 'file://' + path.resolve(__dirname, '..', 'index.html');
 
     const solve = async s => {
       await page.evaluate(() => { if (window.innerWidth <= 820) { const b = document.getElementById('stagebox').getBoundingClientRect(); if (b.bottom > window.innerHeight || b.top < 0) window.scrollBy(0, b.bottom - window.innerHeight + 8); } });
-      if (s.type) { while ((await state()).demoing) await wait(100); return kbType(s.type.field, s.type.target); }
+      /* las tareas de escribir empiezan con una demostración (el dedo pulsa solo). Esperamos a que arranque y a que acabe */
+      if (s.type) { await wait(200); let st = await state(); while (st && st.demoing) { await wait(100); st = await state(); } return kbType(s.type.field, s.type.target); }
       if (s.want) return click('[data-tile="' + s.want.name + '"]');
       const T = s.step, ti = s.ti;
       /* --- módulo 3: editar iconos --- */
@@ -124,7 +132,7 @@ const URL = 'file://' + path.resolve(__dirname, '..', 'index.html');
       if (/lector NFC/.test(T)) return ti === 0 ? click('[data-ccpick="nfc"]') : click('.cc-b[data-ccid="nfc"] .bdg');
       if (/Terminar de editar/.test(T)) return click('.cc-ok');
       if (/Buscar algo en Ajustes/.test(T)) return click('[data-fid="q"]');
-      if (/^Abrir/.test(T) || /Ver todos/.test(T)) return swipe(A || v.name !== 'ios-con-boton' ? 'top' : 'bot2');
+      if (/^Abrir el (panel|centro)/.test(T) || /Ver todos/.test(T)) return swipe(A || v.name !== 'ios-con-boton' ? 'top' : 'bot2');
       if (/Cerrar el panel/.test(T)) return A ? click('.nb-back') : click('.cc-tip');
       if (/brillo/.test(T)) {
         const c = await center('[data-slider="bright"]'); const f = [0.95, 0.08, 0.6][s.ti];
@@ -222,7 +230,9 @@ const URL = 'file://' + path.resolve(__dirname, '..', 'index.html');
       throw new Error('demasiados pasos');
     };
 
-    for (const mi of [1, 2, 3, 4, 5]) {
+    /* Android tiene además los módulos 6-8 (Play Store, Gmail, Chrome). MODS=6,7 permite elegir */
+    const mods = process.env.MODS ? process.env.MODS.split(',').map(Number) : [1, 2, 3, 4, 5, 6, 7, 8];
+    for (const mi of mods) {
       try { const n = await playModule(mi); console.log(`✔ ${v.name} · módulo ${mi}: ${n} tareas`); }
       catch (e) { console.log('✘ ' + e.message); errors.push(e.message); }
     }

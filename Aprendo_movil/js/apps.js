@@ -8,6 +8,8 @@
     var slots = [], i;
     for (i = 0; i < NCELL; i++) slots.push(null);
     ['fotos', 'ajustes', 'notas', 'correo', 'reloj', 'mapas', os === 'ios' ? 'whatsapp' : 'youtube', 'calc', 'solitario', 'radio', 'tiempo'].forEach(function (a, k) { slots[k] = { app: a }; });
+    if (os !== 'ios') slots[11] = { app: 'playstore' };   /* Play Store (gapps.js) */
+    else slots[12] = { app: 'appstore' };                 /* App Store (apple.js), fila 4: la celda 11 queda libre para el arrastre de nuevo.js */
     return { slots: slots, dock: ['telefono', os === 'ios' ? 'mensajes' : 'whatsapp', os === 'ios' ? 'safari' : 'chrome', 'camara'] };
   }
 
@@ -15,6 +17,9 @@
   P.initApps = function () {
     this.layout = defaultLayout(this.os); this.running = []; this.cur = null; this.snap = {}; this.sceneParent = null;
     this.editMode = false; this.fold = null; this._renaming = false; this.attach = null; this.sel = null; this._menu = null; this._dlg = null; this.glow = null;
+    this.gx = {};   /* estado de Play Store, Gmail y Chrome (gapps.js) */
+    if (AM.G) AM.G.attach(this);
+    if (AM.IA) AM.IA.attach(this);   /* App Store, Correo y Safari de iPhone (apple.js) */
     var self = this;
     this.on(function (ev) {
       if (ev.type === 'input' && ev.id === 'q' && self.scene === 'settings') self.filterSettings(ev.value);
@@ -27,6 +32,7 @@
     var nav = this.navMode;
     this.layout = defaultLayout(this.os); this.running = []; this.cur = null; this.snap = {}; this.sceneParent = null;
     this.editMode = false; this.fold = null; this._renaming = false; this.attach = null; this.sel = null; this.glow = null;
+    this.gx = {};
     this.closeLayer();
     if (nav !== 'buttons') this.setNav('buttons');
     this.fg = 'home'; this.scene = 'home'; this.q('.p-app').innerHTML = ''; this.vals = {}; this.fcfg = {};
@@ -52,8 +58,10 @@
     this.tokenizeStatic(); this.refreshFields(); if (name === 'chat') this.updateSend();
     var id = AM.SCENE_APP[this.os][name] || this.sceneCfg.app || null;
     this.cur = id; if (id) this.touchRunning(id);
-    this.fg = 'app';
+    this.fg = 'app'; this.syncDark();
   };
+  /* barra de estado y de navegación oscuras en las apps de Google (solo Android) */
+  P.syncDark = function () { this.root.classList.toggle('dkapp', this.fg === 'app' && !this.ios && !!(AM.DARK && AM.DARK[this.scene])); };
   P.setScene = function (name, cfg) {   /* lo usan los ejercicios para dejar el móvil en un punto de partida */
     cfg = cfg || {};
     this.closeKb(); this.closePanel(true); this.closeLayer(); this.hideRecentsQuiet();
@@ -76,6 +84,7 @@
     app.innerHTML = s.html; this.vals = s.vals; this.fcfg = s.fcfg; this.scene = s.scene; this.sceneCfg = s.cfg; this.sceneParent = s.parent; this.attach = s.attach; this.sel = null;
     this.refreshFields(); if (this.scene === 'chat') this.updateSend(); if (this.attach) this.showAttach();
     app.scrollTop = s.scroll || 0;
+    this.syncDark();
   };
   P.openApp = function (id, via) {
     var prev = this.cur;
@@ -105,6 +114,7 @@
     this.q('.p-app').classList.toggle('hidden', this.fg !== 'app');
     this.q('.p-home').classList.toggle('hidden', this.fg !== 'home');
     this.q('.p-recents').classList.toggle('open', this.fg === 'recents');
+    this.syncDark();
   };
   P.goHome = function () {
     this.closePanel(true); this.hideKb(); this.closeLayer(); this.closeFolder(true);
